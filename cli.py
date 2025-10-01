@@ -3,7 +3,7 @@ import json
 import http.client
 
 API_HOST = "localhost"
-API_PORT = 8000  # ajuste se sua API rodar em outra porta
+API_PORT = 8000  #PORTA
 
 def request(method, path, body=None):
     conn = http.client.HTTPConnection(API_HOST, API_PORT)
@@ -17,7 +17,7 @@ def request(method, path, body=None):
     except:
         return data
 
-# Rotas conforme sua API -----------------------------
+# ROTAS DE ACORDO COM A API
 
 def list_tasks():
     print(json.dumps(request("GET", "/tasks"), indent=2, ensure_ascii=False))
@@ -35,7 +35,7 @@ def update_task(task_id):
 def delete_task(task_id):
     print(json.dumps(request("DELETE", f"/tasks/{task_id}"), indent=2, ensure_ascii=False))
 
-# CLI -------------------------------------------------
+# CLIENTE 
 
 def main():
     parser = argparse.ArgumentParser(description="Cliente CLI para gerenciamento de tarefas")
